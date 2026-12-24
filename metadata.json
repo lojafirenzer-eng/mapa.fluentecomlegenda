@@ -1,0 +1,6 @@
+{
+  "name": "Inglês em Vista",
+  "description": "+300 Mapas Mentais para Aprender e Revisar Inglês — página de oferta e checkout completo com order bumps, cálculo automático de combo e validação em tempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
