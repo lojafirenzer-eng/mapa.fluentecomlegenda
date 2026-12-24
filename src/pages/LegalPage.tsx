@@ -43,7 +43,7 @@ const LEGAL_CONTENT: Record<
     sections: [
       {
         heading: '1. Propriedade intelectual',
-        body: `Todo o conteúdo visual, diagramação, mapas mentais, exercícios e vídeos do ${OFFER_CONFIG.brand.productName} (${OFFER_CONFIG.brand.publisherName}, CNPJ ${OFFER_CONFIG.brand.cnpj}) é protegido por direitos autorais.`,
+        body: `Todo o conteúdo visual, diagramação, mapas mentais, exercícios e vídeos do ${OFFER_CONFIG.brand.productName} é protegido por direitos autorais.`,
       },
       {
         heading: '2. Restrições de redistribuição',
@@ -103,7 +103,9 @@ const LEGAL_CONTENT: Record<
       },
       {
         heading: 'Identificação da empresa',
-        body: `${OFFER_CONFIG.brand.publisherName} — CNPJ: ${OFFER_CONFIG.brand.cnpj}.`,
+        body: OFFER_CONFIG.brand.cnpj
+          ? `${OFFER_CONFIG.brand.publisherName} — CNPJ: ${OFFER_CONFIG.brand.cnpj}.`
+          : OFFER_CONFIG.brand.productName,
       },
     ],
   },

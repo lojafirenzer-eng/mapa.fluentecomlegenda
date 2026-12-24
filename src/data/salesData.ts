@@ -2,7 +2,7 @@ export interface MapPreviewItem {
   id: string;
   title: string;
   level: string;
-  image: string;
+  branches: { title: string; lines: string[] }[];
 }
 
 export interface TestimonialItem {
@@ -31,8 +31,6 @@ export interface BonusItem {
   title: string;
   subtitle: string;
   description: string;
-  originalPriceCents: number;
-  image: string;
 }
 
 export interface FaqItem {
@@ -40,94 +38,61 @@ export interface FaqItem {
   answer: string;
 }
 
-export const HERO_AVATARS = [
-  '/assets/aistudio/depoimento_camila_avatar_e2efa1dd.webp',
-  '/assets/aistudio/depoimento_lucas_avatar_a2cffed2.webp',
-  '/assets/aistudio/depoimento_fernanda_avatar_44b0a194.webp',
-  '/assets/aistudio/hero_avatar_4_3e79fe44.webp',
-  '/assets/aistudio/hero_avatar_5_f94867b3.webp',
-];
-
 export const MAP_PREVIEWS: MapPreviewItem[] = [
   {
-    id: 'pessoas',
-    title: 'Pessoas (People)',
-    level: 'Nível A1',
-    image: '/assets/aistudio/mapa_preview_1_cd0ce782.webp',
+    id: 'make-do',
+    title: 'Make × Do',
+    level: 'Nível B2',
+    branches: [
+      { title: 'Make', lines: ['make a decision', 'make a mistake'] },
+      { title: 'Do', lines: ['do homework', 'do the dishes'] },
+      { title: 'Ideia', lines: ['make: criar algo', 'do: fazer tarefa'] },
+      { title: 'Atenção', lines: ['aprenda a', 'expressão inteira'] },
+    ],
   },
   {
-    id: 'profissoes',
-    title: 'Profissões (Professions)',
-    level: 'Nível A1',
-    image: '/assets/aistudio/mapa_preview_2_09957fbf.webp',
-  },
-  {
-    id: 'much-many',
-    title: 'Much e Many',
+    id: 'in-on-at',
+    title: 'In, On, At',
     level: 'Nível A2',
-    image: '/assets/aistudio/mapa_preview_3_3956573a.webp',
+    branches: [
+      { title: 'In', lines: ['in July', 'in the morning'] },
+      { title: 'On', lines: ['on Monday', 'on May 5th'] },
+      { title: 'At', lines: ['at 7 o’clock', 'at night'] },
+      { title: 'Dica', lines: ['do período maior', 'à hora exata'] },
+    ],
   },
   {
-    id: 'was-were',
-    title: 'Was e Were',
-    level: 'Nível A2',
-    image: '/assets/aistudio/mapa_preview_4_8a69f7fd.webp',
+    id: 'to-be',
+    title: 'Verb To Be',
+    level: 'Nível A1',
+    branches: [
+      { title: 'Afirmar', lines: ['I am ready', 'She is here'] },
+      { title: 'Negar', lines: ['I am not late', 'They aren’t home'] },
+      { title: 'Perguntar', lines: ['Are you okay?', 'Is he your boss?'] },
+      { title: 'Curtas', lines: ['I’m, you’re', 'he’s, we’re'] },
+    ],
+  },
+  {
+    id: 'since-for',
+    title: 'Since × For',
+    level: 'Nível B1',
+    branches: [
+      { title: 'Since', lines: ['since 2020', 'since Monday'] },
+      { title: 'For', lines: ['for two years', 'for an hour'] },
+      { title: 'Ideia', lines: ['since: início', 'for: duração'] },
+      { title: 'Frase', lines: ['I’ve lived here', 'for ten years'] },
+    ],
   },
 ];
 
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: 'camila',
-    name: 'Camila R.',
-    role: 'Aluna do Kit',
-    quote:
-      'Minha rotina é corrida e eu não consigo fazer aulas longas. Com o plano diário, estudo um pouco por dia e já sei exatamente qual material abrir. Ficou muito mais fácil manter uma rotina.',
-    avatar: '/assets/aistudio/depoimento_camila_avatar_e2efa1dd.webp',
-    productImage: '/assets/aistudio/depoimento_camila_produto_900210b4.webp',
-  },
-  {
-    id: 'lucas',
-    name: 'Lucas F.',
-    role: 'Aluno do Kit',
-    quote:
-      'Eu ainda não imprimi nada e mesmo assim estou usando normalmente pelo celular e pelo tablet. Os mapas ficam bem legíveis e consigo estudar em qualquer lugar.',
-    avatar: '/assets/aistudio/depoimento_lucas_avatar_a2cffed2.webp',
-    productImage: '/assets/aistudio/depoimento_lucas_produto_f18afe70.webp',
-  },
-  {
-    id: 'patricia',
-    name: 'Patrícia M.',
-    role: 'Aluna do Kit',
-    quote:
-      'As 500 frases com pronúncia foram o bônus que mais usei. Colei na parede e treino até me sentir segura para falar.',
-    avatar: '/assets/aistudio/depoimento_patricia_avatar_87fbe9e1.webp',
-    productImage: '/assets/aistudio/depoimento_patricia_produto_6d5f717e.webp',
-  },
-  {
-    id: 'fernanda',
-    name: 'Fernanda S.',
-    role: 'Aluna do Kit',
-    quote:
-      'Uso os mapas impressos para revisar com clareza e acompanhar o progresso semana a semana. A diagramação é limpa, direta e prende a atenção.',
-    avatar: '/assets/aistudio/depoimento_fernanda_avatar_44b0a194.webp',
-    productImage: '/assets/aistudio/depoimento_fernanda_produto_f29dfae9.webp',
-  },
-  {
-    id: 'mariana',
-    name: 'Mariana L.',
-    role: 'Aluna do Kit',
-    quote:
-      'Imprimi o nível A1 inteiro e organizei por temas. Poder revisar alfabeto, números e regras básicas em uma página só faz muita diferença.',
-    avatar: '/assets/aistudio/depoimento_mariana_avatar_ad55dada.webp',
-    productImage: '/assets/aistudio/depoimento_mariana_produto_4c69d2eb.webp',
-  },
-];
+// Preencha somente com depoimentos reais e autorizados. Vazio = seção oculta.
+export const TESTIMONIALS: TestimonialItem[] = [];
 
 export const LEVEL_CATALOG: LevelCatalog[] = [
   {
     code: 'A1',
     label: 'Fundação',
-    mapCount: 58,
+    mapCount: 50,
     summary: 'Do zero absoluto às suas primeiras frases, apresentações e conversas do dia a dia.',
     groups: [
       {
@@ -324,8 +289,6 @@ export const BONUSES: BonusItem[] = [
     subtitle: '82 Ebooks + Audiobooks',
     description:
       'Pratique leitura, escuta, vocabulário e pronúncia com uma biblioteca completa em inglês.',
-    originalPriceCents: 9700,
-    image: '/assets/aistudio/bonus_1_de897e88.webp',
   },
   {
     id: 'bonus-2',
@@ -334,8 +297,6 @@ export const BONUSES: BonusItem[] = [
     subtitle: '500 Frases Mais Usadas com Pronúncia',
     description:
       'Aprenda frases úteis para conversas, viagens, trabalho, mensagens e situações do dia a dia.',
-    originalPriceCents: 9700,
-    image: '/assets/aistudio/bonus_2_dd0f49ad.webp',
   },
   {
     id: 'bonus-3',
@@ -344,8 +305,6 @@ export const BONUSES: BonusItem[] = [
     subtitle: 'Plano Diário de Estudos',
     description:
       'Saiba exatamente o que estudar a cada dia e avance sem ficar perdido.',
-    originalPriceCents: 9700,
-    image: '/assets/aistudio/bonus_3_7a769b0b.webp',
   },
   {
     id: 'bonus-4',
@@ -354,8 +313,6 @@ export const BONUSES: BonusItem[] = [
     subtitle: '100 Phrasal Verbs Essenciais',
     description:
       'Aprenda os phrasal verbs mais usados no inglês real com significado, exemplos e aplicação no dia a dia.',
-    originalPriceCents: 9700,
-    image: '/assets/aistudio/bonus_4_8db8b5f5.webp',
   },
   {
     id: 'bonus-5',
@@ -364,8 +321,6 @@ export const BONUSES: BonusItem[] = [
     subtitle: '150 Expressões e Gírias Mais Usadas',
     description:
       'Aprenda como os nativos realmente falam, com expressões naturais, abreviações e exemplos para usar no cotidiano.',
-    originalPriceCents: 6700,
-    image: '/assets/aistudio/bonus_5_fe00df82.webp',
   },
 ];
 

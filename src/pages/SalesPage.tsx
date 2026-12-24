@@ -17,10 +17,10 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { OFFER_CONFIG, formatBRL } from '../config/offer';
+import { BonusArtwork, KitArtwork, MapArtwork } from '../components/sales/Artwork';
 import {
   BONUSES,
   FAQ_ITEMS,
-  HERO_AVATARS,
   LEVEL_CATALOG,
   MAP_PREVIEWS,
   TESTIMONIALS,
@@ -32,14 +32,6 @@ interface SalesPageProps {
   onNavigate: (path: string) => void;
 }
 
-function getFormattedTodayBR(): string {
-  const now = new Date();
-  const day = String(now.getDate()).padStart(2, '0');
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const year = now.getFullYear();
-  return `${day}/${month}/${year}`;
-}
-
 export function SalesPage({ onNavigate }: SalesPageProps) {
   const [selectedLevelCode, setSelectedLevelCode] = useState<LevelCatalog['code'] | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -48,14 +40,12 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
   const mapsRailRef = useRef<HTMLDivElement>(null);
   const testimonialsRailRef = useRef<HTMLDivElement>(null);
 
-  const todayFormatted = useMemo(() => getFormattedTodayBR(), []);
   const activeLevel = useMemo(
     () => LEVEL_CATALOG.find((item) => item.code === selectedLevelCode) ?? null,
     [selectedLevelCode],
   );
 
   const mainPriceFormatted = formatBRL(OFFER_CONFIG.mainProduct.priceCents);
-  const compareAtPriceFormatted = formatBRL(OFFER_CONFIG.mainProduct.compareAtPriceCents);
 
   const scrollToOffer = () => {
     const el = document.getElementById('oferta');
@@ -76,27 +66,21 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
   const offerChecklist = [
     {
       label: '+300 Mapas Mentais de Inglês Imprimíveis',
-      valueCents: OFFER_CONFIG.bonusReferenceValuesCents.maps,
     },
     {
       label: 'Bônus #1: 82 Ebooks + Audiobooks',
-      valueCents: OFFER_CONFIG.bonusReferenceValuesCents.bonus1,
     },
     {
       label: 'Bônus #2: 500 Frases Mais Usadas',
-      valueCents: OFFER_CONFIG.bonusReferenceValuesCents.bonus2,
     },
     {
       label: 'Bônus #3: Plano Diário de Estudos',
-      valueCents: OFFER_CONFIG.bonusReferenceValuesCents.bonus3,
     },
     {
       label: 'Bônus #4: 100 Phrasal Verbs Essenciais',
-      valueCents: OFFER_CONFIG.bonusReferenceValuesCents.bonus4,
     },
     {
       label: 'Bônus #5: 150 Expressões e Gírias',
-      valueCents: OFFER_CONFIG.bonusReferenceValuesCents.bonus5,
     },
   ];
 
@@ -105,23 +89,14 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
       {/* Top Promo Bar */}
       <div className="bg-[#0B0B0D] text-white py-2.5 px-4 text-center text-xs sm:text-sm font-medium border-b border-white/10">
         <p className="max-w-4xl mx-auto">
-          <span aria-hidden="true" className="mr-1.5">⚠️</span>
-          Essa oferta Black vai se encerrar no dia{' '}
-          <strong className="text-[#FFD600] font-bold tabular-nums">{todayFormatted}</strong>
+          Material digital em PDF · Acesso por e-mail após a confirmação do pagamento
         </p>
       </div>
 
       {/* HERO SECTION */}
       <header className="bg-gradient-to-b from-[#FAFBFD] to-white pt-8 sm:pt-12 pb-14 sm:pb-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#374151] mb-4">
-            <span className="flex items-center gap-0.5 text-[#F59E0B]" aria-label="Avaliação 5 de 5 estrelas">
-              {[0, 1, 2, 3, 4].map((star) => (
-                <Star key={star} className="w-3.5 h-3.5 fill-current" />
-              ))}
-            </span>
-            <span>+11.456 Alunos</span>
-          </div>
+          <p className="text-xs sm:text-sm font-semibold text-[#374151] mb-4">Do A1 ao C2 · 310 mapas em PDF</p>
 
           <h1 className="font-display text-3xl sm:text-5xl md:text-[52px] font-extrabold tracking-tight text-[#111827] leading-[1.12] max-w-3xl mx-auto text-balance">
             <span className="inline-block bg-[#FFE600] text-[#111827] px-2.5 py-0.5 rounded-md mr-1.5">
@@ -137,12 +112,7 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
 
           <div className="mt-7 sm:mt-9 max-w-[680px] mx-auto">
             <div className="rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(17,24,39,0.14)] border border-[#E5E7EB] bg-[#111827]">
-              <img
-                src="/assets/aistudio/kit_mockup_v3_13e9b4a6.webp"
-                alt="Kit completo Inglês em Vista com mais de 300 mapas mentais e 5 bônus exclusivos"
-                referrerPolicy="no-referrer"
-                className="w-full h-auto block object-cover"
-              />
+              <KitArtwork />
             </div>
           </div>
 
@@ -159,22 +129,6 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
               Compra 100% Segura · {OFFER_CONFIG.mainProduct.guaranteeDays} dias de garantia
             </p>
 
-            <div className="mt-5 flex flex-col items-center gap-2">
-              <div className="flex -space-x-2.5">
-                {HERO_AVATARS.map((src, idx) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt={`Foto de aluno ${idx + 1}`}
-                    referrerPolicy="no-referrer"
-                    className="w-9 h-9 rounded-full object-cover ring-2 ring-white shadow-sm"
-                  />
-                ))}
-              </div>
-              <p className="text-xs font-extrabold tracking-wide text-[#111827]">
-                MAIS DE 11.456 ALUNOS!
-              </p>
-            </div>
           </div>
         </div>
       </header>
@@ -187,10 +141,10 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
               O material por dentro
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-balance">
-              Veja como o material é por dentro
+              Veja como um mapa organiza o assunto
             </h2>
             <p className="mt-3 text-sm sm:text-base text-white/70">
-              Mapas ilustrados e organizados para facilitar seus estudos e revisões rápidas.
+              Exemplos ilustrativos do formato: regra, exemplos e uso na mesma página.
             </p>
           </div>
 
@@ -225,15 +179,9 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
                   onClick={() => setActiveLightboxMap(map)}
                   className="group relative shrink-0 w-[85vw] sm:w-[420px] md:w-[460px] snap-center rounded-xl overflow-hidden border border-white/15 bg-white text-left transition hover:border-[#FFD600] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD600]"
                 >
-                  <img
-                    src={map.image}
-                    alt={`Prévia do mapa mental ${map.title} (${map.level})`}
-                    referrerPolicy="no-referrer"
-                    className="w-full aspect-[4/3] object-cover block"
-                  />
-                  <div className="absolute bottom-3 right-3 bg-[#0B0B0D]/80 text-white text-xs font-medium px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 opacity-90 group-hover:opacity-100">
+                  <MapArtwork map={map} />
+                  <div className="absolute top-1/2 right-2 -translate-y-1/2 bg-[#0B0B0D]/80 text-white p-2 rounded-lg inline-flex items-center gap-1.5 opacity-90 group-hover:opacity-100">
                     <ZoomIn className="w-3.5 h-3.5 text-[#FFD600]" />
-                    <span>Ampliar mapa</span>
                   </div>
                 </button>
               ))}
@@ -253,6 +201,7 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
       </section>
 
       {/* SECTION 3: DEPOIMENTOS REAIS */}
+      {TESTIMONIALS.length > 0 && (
       <section className="bg-white py-16 sm:py-20 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto">
@@ -342,6 +291,7 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 4: ORGANIZAÇÃO DO KIT (A1 a C2) */}
       <section className="bg-[#F8FAFC] py-16 sm:py-20 px-4 sm:px-6 border-y border-[#E5E7EB]">
@@ -568,12 +518,7 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
                   className={`${gridSpan} rounded-2xl bg-[#151519] border border-white/10 overflow-hidden flex flex-col`}
                 >
                   <div className="aspect-[4/3] w-full bg-[#0F0F12] overflow-hidden">
-                    <img
-                      src={bonus.image}
-                      alt={`${bonus.title} — ${bonus.subtitle}`}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
+                    <BonusArtwork index={index} />
                   </div>
                   <div className="p-5 flex-1 flex flex-col">
                     <span className="text-[11px] font-bold tracking-wider text-[#FFD600] uppercase">
@@ -587,12 +532,7 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
                       {bonus.description}
                     </p>
                     <div className="mt-5 pt-4 border-t border-white/10 flex items-center gap-2.5 text-xs">
-                      <span className="text-white/45 line-through tabular-nums">
-                        De {formatBRL(bonus.originalPriceCents)}
-                      </span>
-                      <span className="font-extrabold text-[#4ADE80] tracking-wide uppercase">
-                        GRÁTIS
-                      </span>
+                      <span className="font-extrabold text-[#4ADE80] tracking-wide uppercase">Incluso no kit</span>
                     </div>
                   </div>
                 </article>
@@ -626,20 +566,12 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
 
           <div className="rounded-3xl bg-white border border-[#E5E7EB] shadow-[0_20px_50px_rgba(17,24,39,0.08)] p-6 sm:p-9">
             <div className="max-w-[340px] mx-auto rounded-xl overflow-hidden border border-[#E5E7EB]">
-              <img
-                src="/assets/aistudio/kit_mockup_v3_13e9b4a6.webp"
-                alt="Resumo visual do Kit Inglês em Vista"
-                referrerPolicy="no-referrer"
-                className="w-full h-auto block"
-              />
+              <KitArtwork />
             </div>
 
             <div className="mt-6 text-center">
               <p className="text-xs font-bold tracking-wider text-[#1D4ED8] uppercase">
                 Formato 100% digital (PDF)
-              </p>
-              <p className="mt-2 text-sm text-[#6B7280] tabular-nums">
-                De <span className="line-through">{compareAtPriceFormatted}</span> por apenas
               </p>
               <p className="mt-1 font-display text-5xl sm:text-[54px] font-extrabold text-[#111827] tracking-tight tabular-nums">
                 {mainPriceFormatted}
@@ -666,9 +598,6 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
                     <span className="flex items-start gap-2.5 text-[#111827] font-medium">
                       <Check className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
                       <span>{item.label}</span>
-                    </span>
-                    <span className="text-xs text-[#9CA3AF] line-through tabular-nums shrink-0">
-                      {formatBRL(item.valueCents)}
                     </span>
                   </li>
                 ))}
@@ -845,11 +774,10 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
             Aproveite a oferta
           </p>
           <h2 className="mt-2 font-display text-2xl sm:text-4xl font-extrabold text-balance">
-            Garanta seu acesso agora pelo menor valor
+            Tenha seus mapas de inglês à mão
           </h2>
           <p className="mt-3 text-sm sm:text-base text-white/70">
-            O preço promocional de lançamento será reajustado em breve. Garanta sua vaga com
-            segurança.
+            Um pagamento único libera os mapas e os cinco bônus.
           </p>
 
           <div className="mt-9 rounded-3xl bg-[#141418] border border-white/15 p-6 sm:p-8 text-left">
@@ -866,7 +794,7 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
                 onClick={goToCheckout}
                 className="mt-6 w-full h-14 px-6 rounded-full bg-[#FFD600] hover:bg-[#F2CA00] active:scale-[0.99] text-[#111827] font-display font-bold text-base sm:text-lg shadow-[0_10px_28px_rgba(255,214,0,0.35)] transition cursor-pointer"
               >
-                Quero Adquirir Agora · {mainPriceFormatted}
+                Quero por {mainPriceFormatted}
               </button>
 
               <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-xs text-white/60">
@@ -894,24 +822,17 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
       {/* FOOTER */}
       <footer className="bg-white py-12 px-4 sm:px-6 border-t border-[#E5E7EB]">
         <div className="max-w-4xl mx-auto text-center">
-          <img
-            src="/assets/aistudio/logo_fcl_01b6ce02.png"
-            alt={OFFER_CONFIG.brand.publisherName}
-            referrerPolicy="no-referrer"
-            className="h-12 w-auto mx-auto mb-3 object-contain"
-          />
           <p className="font-display font-bold text-sm text-[#111827]">
-            {OFFER_CONFIG.brand.productName} · {OFFER_CONFIG.brand.publisherName}
+            {[OFFER_CONFIG.brand.productName, OFFER_CONFIG.brand.publisherName].filter(Boolean).join(' · ')}
           </p>
+          {OFFER_CONFIG.brand.cnpj && (
           <p className="mt-1 text-xs text-[#6B7280] tabular-nums">
             CNPJ: {OFFER_CONFIG.brand.cnpj}
           </p>
+          )}
           <p className="mt-4 text-[11px] text-[#9CA3AF] leading-relaxed max-w-2xl mx-auto">
             Este site não é afiliado ao Facebook ou a qualquer entidade do Facebook. Depois que
-            você sair do Facebook, a responsabilidade não é deles e sim do nosso site. A compra
-            deste material não garante nenhum tipo de resultado. Fazemos todos os esforços para
-            indicar claramente e mostrar todas as provas do produto e usamos resultados reais de
-            alunos.
+            você sair do Facebook, a responsabilidade não é deles e sim do nosso site. Este é um material complementar de estudo, e os resultados dependem da prática de cada pessoa.
           </p>
 
           <div className="mt-7 pt-6 border-t border-[#F3F4F6] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
@@ -972,12 +893,7 @@ export function SalesPage({ onNavigate }: SalesPageProps) {
               </button>
             </div>
             <div className="bg-[#F8FAFC] p-2 sm:p-4 max-h-[80vh] overflow-auto">
-              <img
-                src={activeLightboxMap.image}
-                alt={`Mapa mental ${activeLightboxMap.title}`}
-                referrerPolicy="no-referrer"
-                className="w-full h-auto rounded-lg"
-              />
+              <MapArtwork map={activeLightboxMap} />
             </div>
           </div>
         </div>

@@ -54,8 +54,8 @@ export interface OfferConfig {
 export const OFFER_CONFIG: OfferConfig = {
   brand: {
     productName: 'Inglês em Vista',
-    publisherName: 'Fluente com Legenda',
-    cnpj: '54.364.067/0001-34',
+    publisherName: '',
+    cnpj: '',
     supportEmail: 'suporte@inglesemvista.com.br',
   },
   mainProduct: {
@@ -63,7 +63,7 @@ export const OFFER_CONFIG: OfferConfig = {
     name: 'Inglês em Vista',
     summaryTitle: 'Inglês em Vista: 310 mapas + 5 bônus',
     priceCents: 3790,
-    compareAtPriceCents: 39700,
+    compareAtPriceCents: 0,
     guaranteeDays: 7,
   },
   orderBumps: [
