@@ -1,5 +1,7 @@
 import { OFFER_CONFIG } from './offer.ts';
 
+export const PUBLISHED_CATALOG_BASE_URL = 'https://mapa.fluentecomlegenda.croca.shop';
+
 export type XAdsDestination = 'offer' | 'checkout';
 
 export interface XAdsCatalogCreative {

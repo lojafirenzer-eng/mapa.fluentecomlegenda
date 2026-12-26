@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { OFFER_CONFIG, formatBRL } from '../config/offer';
 import {
+  PUBLISHED_CATALOG_BASE_URL,
   buildXAdsCatalogRows,
   generateXAdsCsv,
   generateXAdsTsv,
@@ -25,18 +26,15 @@ interface XAdsCatalogPageProps {
 }
 
 export function XAdsCatalogPage({ onNavigate }: XAdsCatalogPageProps) {
-  const defaultOrigin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://inglesemvista.com.br';
-
-  const [baseUrlInput, setBaseUrlInput] = useState<string>(defaultOrigin);
+  const [baseUrlInput, setBaseUrlInput] = useState<string>(PUBLISHED_CATALOG_BASE_URL);
   const [destination, setDestination] = useState<XAdsDestination>('offer');
   const [angleFilter, setAngleFilter] = useState<string>('all');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const normalizedBaseUrl = useMemo(() => {
     const cleaned = normalizeBaseUrl(baseUrlInput);
-    return cleaned || defaultOrigin;
-  }, [baseUrlInput, defaultOrigin]);
+    return cleaned || PUBLISHED_CATALOG_BASE_URL;
+  }, [baseUrlInput]);
 
   const rows = useMemo(
     () => buildXAdsCatalogRows(normalizedBaseUrl, destination),
@@ -53,15 +51,14 @@ export function XAdsCatalogPage({ onNavigate }: XAdsCatalogPageProps) {
     return rows.filter((row) => row.custom_label_0 === angleFilter);
   }, [rows, angleFilter]);
 
-  const destQuery = destination === 'checkout' ? '?dest=checkout' : '';
-  const liveOrigin = normalizeBaseUrl(defaultOrigin);
+  const feedSuffix = destination === 'checkout' ? '-checkout' : '';
 
   const feedUrls = [
     {
       key: 'xml',
       format: 'RSS / XML (Recomendado para X Ads)',
-      path: `/feeds/x-ads.xml${destQuery}`,
-      fullUrl: `${liveOrigin}/feeds/x-ads.xml${destQuery}`,
+      path: `/feeds/x-ads${feedSuffix}.xml`,
+      fullUrl: `${normalizedBaseUrl}/feeds/x-ads${feedSuffix}.xml`,
       filename: `catalogo-x-ads-${destination}.xml`,
       mime: 'application/xml;charset=utf-8',
       icon: FileCode2,
@@ -69,8 +66,8 @@ export function XAdsCatalogPage({ onNavigate }: XAdsCatalogPageProps) {
     {
       key: 'csv',
       format: 'CSV (Planilha / Upload ou URL)',
-      path: `/feeds/x-ads.csv${destQuery}`,
-      fullUrl: `${liveOrigin}/feeds/x-ads.csv${destQuery}`,
+      path: `/feeds/x-ads${feedSuffix}.csv`,
+      fullUrl: `${normalizedBaseUrl}/feeds/x-ads${feedSuffix}.csv`,
       filename: `catalogo-x-ads-${destination}.csv`,
       mime: 'text/csv;charset=utf-8',
       icon: FileSpreadsheet,
@@ -78,8 +75,8 @@ export function XAdsCatalogPage({ onNavigate }: XAdsCatalogPageProps) {
     {
       key: 'tsv',
       format: 'TSV (Separado por tabulação)',
-      path: `/feeds/x-ads.tsv${destQuery}`,
-      fullUrl: `${liveOrigin}/feeds/x-ads.tsv${destQuery}`,
+      path: `/feeds/x-ads${feedSuffix}.tsv`,
+      fullUrl: `${normalizedBaseUrl}/feeds/x-ads${feedSuffix}.tsv`,
       filename: `catalogo-x-ads-${destination}.tsv`,
       mime: 'text/tab-separated-values;charset=utf-8',
       icon: FileSpreadsheet,

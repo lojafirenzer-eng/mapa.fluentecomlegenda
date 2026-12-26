@@ -10,6 +10,7 @@ import {
   type PaymentMethod,
 } from './src/config/offer.ts';
 import {
+  PUBLISHED_CATALOG_BASE_URL,
   buildXAdsCatalogRows,
   generateXAdsCsv,
   generateXAdsTsv,
@@ -293,56 +294,52 @@ async function createServer(): Promise<void> {
     res.status(200).json({ received: true });
   });
 
-  const resolvePublicBaseUrl = (req: Request): string => {
-    const envUrl = process.env.APP_URL?.trim() ?? '';
-    if (envUrl && envUrl !== 'MY_APP_URL' && /^https?:\/\//i.test(envUrl)) {
-      return envUrl.replace(/\/+$/, '');
-    }
-    const rawProto = (req.header('x-forwarded-proto') ?? req.protocol ?? 'http')
-      .split(',')[0]
-      .trim();
-    const proto = rawProto === 'https' ? 'https' : 'http';
-    const rawHost = (req.header('x-forwarded-host') ?? req.header('host') ?? `localhost:${port}`)
-      .split(',')[0]
-      .trim();
-    const safeHost = /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/.test(rawHost)
-      ? rawHost
-      : `localhost:${port}`;
-    return `${proto}://${safeHost}`;
+  const resolvePublicBaseUrl = (_req: Request): string => PUBLISHED_CATALOG_BASE_URL;
+
+  const resolveDestination = (req: Request, forced?: XAdsDestination): XAdsDestination => {
+    if (forced) return forced;
+    return req.query.dest === 'checkout' ? 'checkout' : 'offer';
   };
 
-  const resolveDestination = (req: Request): XAdsDestination =>
-    req.query.dest === 'checkout' ? 'checkout' : 'offer';
-
-  app.get('/feeds/x-ads.xml', (req: Request, res: Response) => {
-    const xml = generateXAdsXml(resolvePublicBaseUrl(req), resolveDestination(req));
+  const sendXmlFeed = (req: Request, res: Response, forced?: XAdsDestination) => {
+    const dest = resolveDestination(req, forced);
+    const xml = generateXAdsXml(resolvePublicBaseUrl(req), dest);
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=300');
     if (req.query.download === '1') {
-      res.setHeader('Content-Disposition', 'attachment; filename="catalogo-x-ads.xml"');
+      res.setHeader('Content-Disposition', `attachment; filename="catalogo-x-ads-${dest}.xml"`);
     }
     res.status(200).send(xml);
-  });
+  };
 
-  app.get('/feeds/x-ads.csv', (req: Request, res: Response) => {
-    const csv = generateXAdsCsv(resolvePublicBaseUrl(req), resolveDestination(req));
+  const sendCsvFeed = (req: Request, res: Response, forced?: XAdsDestination) => {
+    const dest = resolveDestination(req, forced);
+    const csv = generateXAdsCsv(resolvePublicBaseUrl(req), dest);
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=300');
     if (req.query.download === '1') {
-      res.setHeader('Content-Disposition', 'attachment; filename="catalogo-x-ads.csv"');
+      res.setHeader('Content-Disposition', `attachment; filename="catalogo-x-ads-${dest}.csv"`);
     }
     res.status(200).send(`\uFEFF${csv}`);
-  });
+  };
 
-  app.get('/feeds/x-ads.tsv', (req: Request, res: Response) => {
-    const tsv = generateXAdsTsv(resolvePublicBaseUrl(req), resolveDestination(req));
+  const sendTsvFeed = (req: Request, res: Response, forced?: XAdsDestination) => {
+    const dest = resolveDestination(req, forced);
+    const tsv = generateXAdsTsv(resolvePublicBaseUrl(req), dest);
     res.setHeader('Content-Type', 'text/tab-separated-values; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=300');
     if (req.query.download === '1') {
-      res.setHeader('Content-Disposition', 'attachment; filename="catalogo-x-ads.tsv"');
+      res.setHeader('Content-Disposition', `attachment; filename="catalogo-x-ads-${dest}.tsv"`);
     }
     res.status(200).send(tsv);
-  });
+  };
+
+  app.get('/feeds/x-ads.xml', (req, res) => sendXmlFeed(req, res));
+  app.get('/feeds/x-ads-checkout.xml', (req, res) => sendXmlFeed(req, res, 'checkout'));
+  app.get('/feeds/x-ads.csv', (req, res) => sendCsvFeed(req, res));
+  app.get('/feeds/x-ads-checkout.csv', (req, res) => sendCsvFeed(req, res, 'checkout'));
+  app.get('/feeds/x-ads.tsv', (req, res) => sendTsvFeed(req, res));
+  app.get('/feeds/x-ads-checkout.tsv', (req, res) => sendTsvFeed(req, res, 'checkout'));
 
   app.get('/feeds/x-ads.json', (req: Request, res: Response) => {
     const rows = buildXAdsCatalogRows(resolvePublicBaseUrl(req), resolveDestination(req));
@@ -350,6 +347,7 @@ async function createServer(): Promise<void> {
     res.status(200).json({
       count: rows.length,
       currency: 'BRL',
+      baseUrl: PUBLISHED_CATALOG_BASE_URL,
       items: rows,
     });
   });
