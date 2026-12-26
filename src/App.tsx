@@ -3,6 +3,7 @@ import { OFFER_CONFIG } from './config/offer';
 import { SalesPage } from './pages/SalesPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { LegalPage, type LegalSlug } from './pages/LegalPage';
+import { XAdsCatalogPage } from './pages/XAdsCatalogPage';
 import { buildUtmQueryString } from './utils/validation';
 
 const LEGAL_SLUGS = new Set<string>([
@@ -38,6 +39,8 @@ export default function App() {
   useEffect(() => {
     if (pathname === '/checkout') {
       document.title = `Checkout — ${OFFER_CONFIG.brand.productName}`;
+    } else if (pathname === '/catalogo-x-ads') {
+      document.title = `Catálogo X Ads — ${OFFER_CONFIG.brand.productName}`;
     } else if (pathname === '/pagamento-retorno') {
       document.title = `Confirmação de Pagamento — ${OFFER_CONFIG.brand.productName}`;
     } else {
@@ -63,6 +66,10 @@ export default function App() {
 
   if (pathname === '/checkout') {
     return <CheckoutPage onNavigate={navigate} />;
+  }
+
+  if (pathname === '/catalogo-x-ads') {
+    return <XAdsCatalogPage onNavigate={navigate} />;
   }
 
   if (LEGAL_SLUGS.has(pathname)) {
